@@ -1,0 +1,20 @@
+{
+  "schedule": "0 2 * * *",
+  "sources": [
+    "github",
+    "stackoverflow",
+    "gitlab"
+  ],
+  "topics": [
+    "t-sql",
+    "sql-server",
+    "stored-procedures",
+    "transact-sql",
+    "mssql"
+  ],
+  "maxFilesPerDay": 50,
+  "githubToken": "",
+  "gitlabToken": "",
+  "enabled": true,
+  "storagePath": "~/.memorith/sql-context.db"
+}

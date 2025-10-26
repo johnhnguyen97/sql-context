@@ -1,0 +1,184 @@
+{
+  "description": "Example MCP server configuration for SQL-Context - Compatible with Claude, Codex, and Gemini CLI",
+  "configurations": {
+    "claude": {
+      "description": "Configuration for Claude (Desktop App or CLI)",
+      "file_location": "Windows: %APPDATA%\\Claude\\claude_desktop_config.json | Mac: ~/Library/Application Support/Claude/claude_desktop_config.json | CLI: ~/.claude/settings.json",
+      "config": {
+        "mcpServers": {
+          "sql-context": {
+            "command": "node",
+            "args": [
+              "C:\\Users\\jnguyen\\Documents\\Project\\MCP\\sql-context\\dist\\index.js"
+            ],
+            "env": {
+              "SQL_CONTEXT_DB": "C:\\databases\\sql-procedures.db",
+              "SQL_FILES_PATH": "C:\\projects\\sql",
+              "EMBEDDING_MODEL": "all-MiniLM-L6-v2",
+              "CHUNK_SIZE": "150",
+              "CHUNK_OVERLAP": "0.2",
+              "SEARCH_ALPHA": "0.5",
+              "LOG_LEVEL": "info"
+            }
+          }
+        }
+      }
+    },
+    "codex": {
+      "description": "Configuration for Codex (OpenAI-based code editors)",
+      "file_location": "Codex settings or configuration file (varies by implementation)",
+      "config": {
+        "mcp_servers": {
+          "sql-context": {
+            "command": "node",
+            "args": [
+              "C:\\Users\\jnguyen\\Documents\\Project\\MCP\\sql-context\\dist\\index.js"
+            ],
+            "env": {
+              "SQL_CONTEXT_DB": "C:\\databases\\sql-procedures.db",
+              "SQL_FILES_PATH": "C:\\projects\\sql",
+              "EMBEDDING_MODEL": "all-MiniLM-L6-v2",
+              "CHUNK_SIZE": "150",
+              "CHUNK_OVERLAP": "0.2",
+              "SEARCH_ALPHA": "0.5",
+              "LOG_LEVEL": "info"
+            }
+          }
+        }
+      }
+    },
+    "gemini-cli": {
+      "description": "Configuration for Google Gemini CLI",
+      "file_location": ".gemini/settings.json in your project",
+      "config": {
+        "mcpServers": {
+          "sql-context": {
+            "command": "node",
+            "args": [
+              "C:\\Users\\jnguyen\\Documents\\Project\\MCP\\sql-context\\dist\\index.js"
+            ],
+            "env": {
+              "SQL_CONTEXT_DB": "C:\\databases\\sql-procedures.db",
+              "SQL_FILES_PATH": "C:\\projects\\sql",
+              "EMBEDDING_MODEL": "all-MiniLM-L6-v2",
+              "CHUNK_SIZE": "150",
+              "CHUNK_OVERLAP": "0.2",
+              "SEARCH_ALPHA": "0.5",
+              "LOG_LEVEL": "info"
+            }
+          }
+        }
+      }
+    },
+    "minimal": {
+      "description": "Minimal configuration with defaults (works with any MCP client)",
+      "config": {
+        "mcpServers": {
+          "sql-context": {
+            "command": "node",
+            "args": ["C:/path/to/sql-context/dist/index.js"],
+            "env": {
+              "SQL_CONTEXT_DB": "./sql-procedures.db",
+              "SQL_FILES_PATH": "./sql"
+            }
+          }
+        }
+      }
+    },
+    "advanced": {
+      "description": "Advanced configuration with all options (works with any MCP client)",
+      "config": {
+        "mcpServers": {
+          "sql-context": {
+            "command": "node",
+            "args": [
+              "C:/path/to/sql-context/dist/index.js"
+            ],
+            "env": {
+              "SQL_CONTEXT_DB": "C:/databases/sql-procedures.db",
+              "SQL_FILES_PATH": "C:/projects/database/stored-procedures",
+              "EMBEDDING_MODEL": "all-mpnet-base-v2",
+              "CHUNK_SIZE": "200",
+              "CHUNK_OVERLAP": "0.25",
+              "SEARCH_ALPHA": "0.6",
+              "LOG_LEVEL": "debug",
+              "CACHE_EMBEDDINGS": "true",
+              "AUTO_REFRESH": "true"
+            },
+            "disabled": false,
+            "alwaysAllow": [
+              "index_sql_files",
+              "search_procedures",
+              "get_procedure"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "environment_variables": {
+    "required": {
+      "SQL_CONTEXT_DB": {
+        "description": "Path to SQLite database file (will be created if doesn't exist)",
+        "example": "C:/data/sql-procedures.db",
+        "type": "string"
+      },
+      "SQL_FILES_PATH": {
+        "description": "Default path to SQL files directory",
+        "example": "C:/projects/database/stored-procedures",
+        "type": "string"
+      }
+    },
+    "optional": {
+      "EMBEDDING_MODEL": {
+        "description": "Embedding model to use",
+        "default": "all-MiniLM-L6-v2",
+        "options": [
+          "all-MiniLM-L6-v2 (fast, 384 dimensions)",
+          "all-mpnet-base-v2 (better quality, 768 dimensions)"
+        ],
+        "type": "string"
+      },
+      "CHUNK_SIZE": {
+        "description": "Maximum lines per chunk",
+        "default": "150",
+        "type": "number"
+      },
+      "CHUNK_OVERLAP": {
+        "description": "Overlap ratio between chunks (0-1)",
+        "default": "0.2",
+        "type": "number"
+      },
+      "SEARCH_ALPHA": {
+        "description": "Weight for BM25 vs Vector search (0=all vector, 1=all BM25)",
+        "default": "0.5",
+        "type": "number"
+      },
+      "LOG_LEVEL": {
+        "description": "Logging verbosity",
+        "default": "info",
+        "options": ["debug", "info", "warn", "error"],
+        "type": "string"
+      },
+      "CACHE_EMBEDDINGS": {
+        "description": "Cache embeddings to disk",
+        "default": "true",
+        "type": "boolean"
+      },
+      "AUTO_REFRESH": {
+        "description": "Auto-refresh index when files change",
+        "default": "false",
+        "type": "boolean"
+      }
+    }
+  },
+  "tips": [
+    "Use absolute paths for production, relative paths for development",
+    "The database file will be created automatically on first index",
+    "Increase CHUNK_SIZE for longer, more complex procedures",
+    "Adjust SEARCH_ALPHA based on your needs: higher for exact matches, lower for semantic similarity",
+    "Use all-mpnet-base-v2 model for better quality at cost of speed",
+    "Set AUTO_REFRESH=true if you're actively developing procedures",
+    "Use alwaysAllow to skip confirmation prompts for trusted tools"
+  ]
+}
